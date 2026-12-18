@@ -25,6 +25,7 @@ STRUCT = {
     227: (np.eye(3), np.array([p + c for c in fcc for p in ([1/8, 1/8, 1/8], [7/8, 7/8, 7/8])]) % 1, [14] * 8),
     216: (np.eye(3), np.array([p + c for c in fcc for p in ([0, 0, 0], [.25, .25, .25])]) % 1, [31, 33] * 4),
     191: (np.array([[1, 0, 0], [-.5, np.sqrt(3) / 2, 0], [0, 0, 6]]), np.array([[1/3, 2/3, 0], [2/3, 1/3, 0]]), [6, 6]),
+    123: (np.diag([1.0, 1.0, 6.0]), np.array([[0.0, 0.0, 0.0]]), [1]),
 }
 # Course table (Ep07 make_pdf.py): BSW -> Mulliken
 COURSE = {"Γ1": "A1g", "Γ2": "A2g", "Γ12": "Eg", "Γ15'": "T1g", "Γ25'": "T2g", "Γ1'": "A1u", "Γ2'": "A2u",
@@ -91,5 +92,11 @@ for m in data["materials"]:
                     exp = exp[:-1] if exp[-1] in "gu" else exp
                 check(exp == ir["mulliken"], f"{m['id']} {pname} {ir['bilbao']}: BSW {ir['bsw']} expects {exp}, got {ir['mulliken']}")
         print(f"ok  {m['id']:9s} {kp['name']:2s}  {len(kp['irreps'])} irreps checked against spgrep")
+# square lattice: the course's convention (Ep03): d_x2-y2 is B1, d_xy is B2
+sq = [m for m in data["materials"] if m["id"] == "square"][0]
+for kp in ("GM", "M"):
+    by = {ir["mulliken"]: ir for ir in sq["kpoints"][kp]["irreps"]}
+    check("x²−y²" in by["B1g"]["basis"], f"square {kp}: B1g should carry x²−y², has {by['B1g']['basis']}")
+    check("xy" in by["B2g"]["basis"], f"square {kp}: B2g should carry xy, has {by['B2g']['basis']}")
 print("FAILURES:", fails)
 sys.exit(1 if fails else 0)

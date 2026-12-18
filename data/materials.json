@@ -53,6 +53,7 @@
    ],
    "summary": "Nonsymmorphic: the diamond glide and screw operations carry a quarter-cell translation. They do nothing at Γ, but at X they force every band to be twofold degenerate.",
    "mp_note": "",
+   "aliases": [],
    "kpoints": {
     "GM": {
      "name": "Γ",
@@ -1166,6 +1167,7 @@
    ],
    "summary": "Symmorphic. Like silicon, but the two atoms differ, so inversion is lost: no g/u parity labels. At X only the X₅ states come in pairs, instead of every band as in silicon.",
    "mp_note": "",
+   "aliases": [],
    "kpoints": {
     "GM": {
      "name": "Γ",
@@ -1769,6 +1771,10 @@
    "summary": "Symmorphic, with a sixfold axis. The two p<sub>z</sub> bands must touch at K: they form one twofold irrep there, which is the Dirac point.",
    "mp_note": "The Materials Project indexes bulk crystals, so there is no verified mp-ID for a single graphene layer here. Its parent crystal is graphite, mp-48.",
    "parent": "mp-48",
+   "aliases": [
+    "honeycomb",
+    "graphene"
+   ],
    "kpoints": {
     "GM": {
      "name": "Γ",
@@ -2963,6 +2969,1326 @@
       "Little co-group D<sub>2h</sub>. All irreps are one-dimensional, so nothing forces bands to meet at M.",
       "B₁/B₂/B₃ subscripts depend on which axis is called x, y, z; here they follow the basis functions shown.",
       "For basis functions and Mulliken names at M: x along Γ→M, y in the plane perpendicular to it, z normal to the layer."
+     ]
+    }
+   }
+  },
+  {
+   "id": "square",
+   "formula": "Square lattice",
+   "name": "Course model: one atom per cell, flat square layer",
+   "aliases": [
+    "square",
+    "square lattice",
+    "p4m",
+    "p4/mmm"
+   ],
+   "sg": 123,
+   "sg_symbol": "P4/mmm",
+   "sg_html": "P4/mmm",
+   "pointgroup": "D<sub>4h</sub> (4/mmm)",
+   "symmorphic": true,
+   "lattice": "square (2D)",
+   "bz": "square",
+   "bns": "123.340",
+   "origin": "Layer group p4/mmm (No. 61); for k in the plane its labels are those of space group P4/mmm (No. 123), which are shown here. One atom at 1a (0, 0, 0). Seen from above, with the z → −z operations dropped, its symmetry is the C<sub>4v</sub> (p4m) of the course's plaquette.",
+   "sites": [
+    {
+     "el": "atom",
+     "wyckoff": "1a",
+     "site_sym": "D<sub>4h</sub> (4/mmm)"
+    }
+   ],
+   "points": [
+    "GM",
+    "X",
+    "M"
+   ],
+   "inactive": [],
+   "summary": "The course's square-lattice model. Symmorphic, so every table is a point-group table: D<sub>4h</sub> at Γ and M, D<sub>2h</sub> at X.",
+   "mp_note": "A model, not a material, so it has no Materials Project ID.",
+   "kpoints": {
+    "GM": {
+     "name": "Γ",
+     "bilbao": "GM",
+     "k": [
+      "0",
+      "0",
+      "0"
+     ],
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "order": 16,
+     "classes": [
+      {
+       "size": 1,
+       "rep": {
+        "det": 1,
+        "order": 1,
+        "sym": "1",
+        "axis": null,
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "E"
+       },
+       "sch": "E"
+      },
+      {
+       "size": 2,
+       "rep": {
+        "det": 1,
+        "order": 4,
+        "sym": "4",
+        "axis": [
+         0,
+         0,
+         1
+        ],
+        "sense": "+",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "C4"
+       },
+       "sch": "C4"
+      },
+      {
+       "size": 1,
+       "rep": {
+        "det": 1,
+        "order": 2,
+        "sym": "2",
+        "axis": [
+         0,
+         0,
+         1
+        ],
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "C2"
+       },
+       "sch": "C2"
+      },
+      {
+       "size": 2,
+       "rep": {
+        "det": 1,
+        "order": 2,
+        "sym": "2",
+        "axis": [
+         0,
+         1,
+         0
+        ],
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "C2"
+       },
+       "sch": "C2"
+      },
+      {
+       "size": 2,
+       "rep": {
+        "det": 1,
+        "order": 2,
+        "sym": "2",
+        "axis": [
+         1,
+         1,
+         0
+        ],
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "C2"
+       },
+       "sch": "C2"
+      },
+      {
+       "size": 1,
+       "rep": {
+        "det": -1,
+        "order": 1,
+        "sym": "-1",
+        "axis": null,
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "i"
+       },
+       "sch": "i"
+      },
+      {
+       "size": 2,
+       "rep": {
+        "det": -1,
+        "order": 4,
+        "sym": "-4",
+        "axis": [
+         0,
+         0,
+         1
+        ],
+        "sense": "+",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "S4"
+       },
+       "sch": "S4"
+      },
+      {
+       "size": 1,
+       "rep": {
+        "det": -1,
+        "order": 2,
+        "sym": "m",
+        "axis": [
+         0,
+         0,
+         1
+        ],
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "σ"
+       },
+       "sch": "σ"
+      },
+      {
+       "size": 2,
+       "rep": {
+        "det": -1,
+        "order": 2,
+        "sym": "m",
+        "axis": [
+         0,
+         1,
+         0
+        ],
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "σ"
+       },
+       "sch": "σ"
+      },
+      {
+       "size": 2,
+       "rep": {
+        "det": -1,
+        "order": 2,
+        "sym": "m",
+        "axis": [
+         1,
+         1,
+         0
+        ],
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "σ"
+       },
+       "sch": "σ"
+      }
+     ],
+     "irreps": [
+      {
+       "bilbao": "GM1+",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "basis": [
+        "1 (s)"
+       ],
+       "orbitals": [
+        "s on atom (1a)",
+        "d<sub>z²</sub> on atom (1a)"
+       ],
+       "mulliken": "A1g"
+      },
+      {
+       "bilbao": "GM2+",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0
+       ],
+       "basis": [
+        "x²−y²"
+       ],
+       "orbitals": [
+        "d<sub>x²−y²</sub> on atom (1a)"
+       ],
+       "mulliken": "B1g"
+      },
+      {
+       "bilbao": "GM3+",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0
+       ],
+       "basis": [
+        "xy(x²−y²)",
+        "R<sub>z</sub>"
+       ],
+       "orbitals": [],
+       "mulliken": "A2g"
+      },
+      {
+       "bilbao": "GM4+",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0
+       ],
+       "basis": [
+        "xy"
+       ],
+       "orbitals": [
+        "d<sub>xy</sub> on atom (1a)"
+       ],
+       "mulliken": "B2g"
+      },
+      {
+       "bilbao": "GM5+",
+       "bsw": null,
+       "dim": 2,
+       "chars": [
+        2.0,
+        0.0,
+        -2.0,
+        0.0,
+        0.0,
+        2.0,
+        0.0,
+        -2.0,
+        0.0,
+        0.0
+       ],
+       "basis": [
+        "(xz, yz)",
+        "(R<sub>x</sub>, R<sub>y</sub>)"
+       ],
+       "orbitals": [
+        "d<sub>xz</sub>, d<sub>yz</sub> on atom (1a)"
+       ],
+       "mulliken": "Eg"
+      },
+      {
+       "bilbao": "GM1-",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0
+       ],
+       "basis": [
+        "xyz(x²−y²)"
+       ],
+       "orbitals": [],
+       "mulliken": "A1u"
+      },
+      {
+       "bilbao": "GM2-",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0
+       ],
+       "basis": [
+        "xyz"
+       ],
+       "orbitals": [],
+       "mulliken": "B1u"
+      },
+      {
+       "bilbao": "GM3-",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        1.0
+       ],
+       "basis": [
+        "z"
+       ],
+       "orbitals": [
+        "p<sub>z</sub> on atom (1a)"
+       ],
+       "mulliken": "A2u"
+      },
+      {
+       "bilbao": "GM4-",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0
+       ],
+       "basis": [
+        "z(x²−y²)"
+       ],
+       "orbitals": [],
+       "mulliken": "B2u"
+      },
+      {
+       "bilbao": "GM5-",
+       "bsw": null,
+       "dim": 2,
+       "chars": [
+        2.0,
+        0.0,
+        -2.0,
+        0.0,
+        0.0,
+        -2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0
+       ],
+       "basis": [
+        "(x, y)"
+       ],
+       "orbitals": [
+        "p<sub>x</sub>, p<sub>y</sub> on atom (1a)"
+       ],
+       "mulliken": "Eu"
+      }
+     ],
+     "notes": [
+      "Little co-group D<sub>4h</sub>: the plain point-group table of a flat square. Drop the operations that flip z and what is left is the C<sub>4v</sub> table of episodes 1–3.",
+      "Same B₁/B₂ convention as the course: B₁ is +1 on the twofold axes and mirrors along x and y, so d<sub>x²−y²</sub> is B<sub>1g</sub> and d<sub>xy</sub> is B<sub>2g</sub>.",
+      "Watch the numbering: Bilbao follows Koster's D<sub>4h</sub> order, so Γ₂ is B₁, Γ₃ is A₂ and Γ₄ is B₂, not the Mulliken order."
+     ]
+    },
+    "X": {
+     "name": "X",
+     "bilbao": "X",
+     "k": [
+      "0",
+      "1/2",
+      "0"
+     ],
+     "draw": [
+      0,
+      0.5,
+      0
+     ],
+     "order": 8,
+     "classes": [
+      {
+       "size": 1,
+       "rep": {
+        "det": 1,
+        "order": 1,
+        "sym": "1",
+        "axis": null,
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "E"
+       },
+       "sch": "E"
+      },
+      {
+       "size": 1,
+       "rep": {
+        "det": 1,
+        "order": 2,
+        "sym": "2",
+        "axis": [
+         0,
+         0,
+         1
+        ],
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "C2"
+       },
+       "sch": "C2"
+      },
+      {
+       "size": 1,
+       "rep": {
+        "det": 1,
+        "order": 2,
+        "sym": "2",
+        "axis": [
+         0,
+         1,
+         0
+        ],
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "C2"
+       },
+       "sch": "C2"
+      },
+      {
+       "size": 1,
+       "rep": {
+        "det": 1,
+        "order": 2,
+        "sym": "2",
+        "axis": [
+         1,
+         0,
+         0
+        ],
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "C2"
+       },
+       "sch": "C2"
+      },
+      {
+       "size": 1,
+       "rep": {
+        "det": -1,
+        "order": 1,
+        "sym": "-1",
+        "axis": null,
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "i"
+       },
+       "sch": "i"
+      },
+      {
+       "size": 1,
+       "rep": {
+        "det": -1,
+        "order": 2,
+        "sym": "m",
+        "axis": [
+         0,
+         0,
+         1
+        ],
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "σ"
+       },
+       "sch": "σ"
+      },
+      {
+       "size": 1,
+       "rep": {
+        "det": -1,
+        "order": 2,
+        "sym": "m",
+        "axis": [
+         0,
+         1,
+         0
+        ],
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "σ"
+       },
+       "sch": "σ"
+      },
+      {
+       "size": 1,
+       "rep": {
+        "det": -1,
+        "order": 2,
+        "sym": "m",
+        "axis": [
+         1,
+         0,
+         0
+        ],
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "σ"
+       },
+       "sch": "σ"
+      }
+     ],
+     "irreps": [
+      {
+       "bilbao": "X1+",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "basis": [
+        "1 (s)"
+       ],
+       "orbitals": [
+        "s on atom (1a)",
+        "d<sub>z²</sub> on atom (1a)",
+        "d<sub>x²−y²</sub> on atom (1a)"
+       ],
+       "mulliken": "Ag"
+      },
+      {
+       "bilbao": "X2+",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0
+       ],
+       "basis": [
+        "xy",
+        "R<sub>z</sub>"
+       ],
+       "orbitals": [
+        "d<sub>xy</sub> on atom (1a)"
+       ],
+       "mulliken": "B1g"
+      },
+      {
+       "bilbao": "X3+",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0
+       ],
+       "basis": [
+        "yz",
+        "R<sub>x</sub>"
+       ],
+       "orbitals": [
+        "d<sub>xz</sub>, d<sub>yz</sub> on atom (1a)"
+       ],
+       "mulliken": "B3g"
+      },
+      {
+       "bilbao": "X4+",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0
+       ],
+       "basis": [
+        "xz",
+        "R<sub>y</sub>"
+       ],
+       "orbitals": [
+        "d<sub>xz</sub>, d<sub>yz</sub> on atom (1a)"
+       ],
+       "mulliken": "B2g"
+      },
+      {
+       "bilbao": "X1-",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0
+       ],
+       "basis": [
+        "xyz"
+       ],
+       "orbitals": [],
+       "mulliken": "Au"
+      },
+      {
+       "bilbao": "X2-",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        1.0
+       ],
+       "basis": [
+        "z"
+       ],
+       "orbitals": [
+        "p<sub>z</sub> on atom (1a)"
+       ],
+       "mulliken": "B1u"
+      },
+      {
+       "bilbao": "X3-",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0
+       ],
+       "basis": [
+        "x"
+       ],
+       "orbitals": [
+        "p<sub>x</sub>, p<sub>y</sub> on atom (1a)"
+       ],
+       "mulliken": "B3u"
+      },
+      {
+       "bilbao": "X4-",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0
+       ],
+       "basis": [
+        "y"
+       ],
+       "orbitals": [
+        "p<sub>x</sub>, p<sub>y</sub> on atom (1a)"
+       ],
+       "mulliken": "B2u"
+      }
+     ],
+     "notes": [
+      "Little co-group D<sub>2h</sub>, with k along y. All irreps are one-dimensional, so nothing forces bands to meet at X.",
+      "Mulliken B₁, B₂, B₃ are symmetric under the twofold rotation about z, y and x."
+     ]
+    },
+    "M": {
+     "name": "M",
+     "bilbao": "M",
+     "k": [
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     "draw": [
+      0.5,
+      0.5,
+      0
+     ],
+     "order": 16,
+     "classes": [
+      {
+       "size": 1,
+       "rep": {
+        "det": 1,
+        "order": 1,
+        "sym": "1",
+        "axis": null,
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "E"
+       },
+       "sch": "E"
+      },
+      {
+       "size": 2,
+       "rep": {
+        "det": 1,
+        "order": 4,
+        "sym": "4",
+        "axis": [
+         0,
+         0,
+         1
+        ],
+        "sense": "+",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "C4"
+       },
+       "sch": "C4"
+      },
+      {
+       "size": 1,
+       "rep": {
+        "det": 1,
+        "order": 2,
+        "sym": "2",
+        "axis": [
+         0,
+         0,
+         1
+        ],
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "C2"
+       },
+       "sch": "C2"
+      },
+      {
+       "size": 2,
+       "rep": {
+        "det": 1,
+        "order": 2,
+        "sym": "2",
+        "axis": [
+         0,
+         1,
+         0
+        ],
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "C2"
+       },
+       "sch": "C2"
+      },
+      {
+       "size": 2,
+       "rep": {
+        "det": 1,
+        "order": 2,
+        "sym": "2",
+        "axis": [
+         1,
+         1,
+         0
+        ],
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "C2"
+       },
+       "sch": "C2"
+      },
+      {
+       "size": 1,
+       "rep": {
+        "det": -1,
+        "order": 1,
+        "sym": "-1",
+        "axis": null,
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "i"
+       },
+       "sch": "i"
+      },
+      {
+       "size": 2,
+       "rep": {
+        "det": -1,
+        "order": 4,
+        "sym": "-4",
+        "axis": [
+         0,
+         0,
+         1
+        ],
+        "sense": "+",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "S4"
+       },
+       "sch": "S4"
+      },
+      {
+       "size": 1,
+       "rep": {
+        "det": -1,
+        "order": 2,
+        "sym": "m",
+        "axis": [
+         0,
+         0,
+         1
+        ],
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "σ"
+       },
+       "sch": "σ"
+      },
+      {
+       "size": 2,
+       "rep": {
+        "det": -1,
+        "order": 2,
+        "sym": "m",
+        "axis": [
+         0,
+         1,
+         0
+        ],
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "σ"
+       },
+       "sch": "σ"
+      },
+      {
+       "size": 2,
+       "rep": {
+        "det": -1,
+        "order": 2,
+        "sym": "m",
+        "axis": [
+         1,
+         1,
+         0
+        ],
+        "sense": "",
+        "t": [
+         "0",
+         "0",
+         "0"
+        ],
+        "sch": "σ"
+       },
+       "sch": "σ"
+      }
+     ],
+     "irreps": [
+      {
+       "bilbao": "M1+",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "basis": [
+        "1 (s)"
+       ],
+       "orbitals": [
+        "s on atom (1a)",
+        "d<sub>z²</sub> on atom (1a)"
+       ],
+       "mulliken": "A1g"
+      },
+      {
+       "bilbao": "M2+",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0
+       ],
+       "basis": [
+        "x²−y²"
+       ],
+       "orbitals": [
+        "d<sub>x²−y²</sub> on atom (1a)"
+       ],
+       "mulliken": "B1g"
+      },
+      {
+       "bilbao": "M3+",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0
+       ],
+       "basis": [
+        "xy(x²−y²)",
+        "R<sub>z</sub>"
+       ],
+       "orbitals": [],
+       "mulliken": "A2g"
+      },
+      {
+       "bilbao": "M4+",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0
+       ],
+       "basis": [
+        "xy"
+       ],
+       "orbitals": [
+        "d<sub>xy</sub> on atom (1a)"
+       ],
+       "mulliken": "B2g"
+      },
+      {
+       "bilbao": "M5+",
+       "bsw": null,
+       "dim": 2,
+       "chars": [
+        2.0,
+        0.0,
+        -2.0,
+        0.0,
+        0.0,
+        2.0,
+        0.0,
+        -2.0,
+        0.0,
+        0.0
+       ],
+       "basis": [
+        "(xz, yz)",
+        "(R<sub>x</sub>, R<sub>y</sub>)"
+       ],
+       "orbitals": [
+        "d<sub>xz</sub>, d<sub>yz</sub> on atom (1a)"
+       ],
+       "mulliken": "Eg"
+      },
+      {
+       "bilbao": "M1-",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0
+       ],
+       "basis": [
+        "xyz(x²−y²)"
+       ],
+       "orbitals": [],
+       "mulliken": "A1u"
+      },
+      {
+       "bilbao": "M2-",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0
+       ],
+       "basis": [
+        "xyz"
+       ],
+       "orbitals": [],
+       "mulliken": "B1u"
+      },
+      {
+       "bilbao": "M3-",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        1.0
+       ],
+       "basis": [
+        "z"
+       ],
+       "orbitals": [
+        "p<sub>z</sub> on atom (1a)"
+       ],
+       "mulliken": "A2u"
+      },
+      {
+       "bilbao": "M4-",
+       "bsw": null,
+       "dim": 1,
+       "chars": [
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0
+       ],
+       "basis": [
+        "z(x²−y²)"
+       ],
+       "orbitals": [],
+       "mulliken": "B2u"
+      },
+      {
+       "bilbao": "M5-",
+       "bsw": null,
+       "dim": 2,
+       "chars": [
+        2.0,
+        0.0,
+        -2.0,
+        0.0,
+        0.0,
+        -2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0
+       ],
+       "basis": [
+        "(x, y)"
+       ],
+       "orbitals": [
+        "p<sub>x</sub>, p<sub>y</sub> on atom (1a)"
+       ],
+       "mulliken": "Eu"
+      }
+     ],
+     "notes": [
+      "Little co-group D<sub>4h</sub> again, the same table as at Γ. With the atom at the origin every orbital keeps the same number at M as at Γ.",
+      "Move the s orbital to the centre of the square (Wyckoff 1c) and it appears as M₄⁺ here and X₄⁻ at X, instead of M₁⁺ and X₁⁺: where the orbital sits changes the labels (Bilbao BANDREP)."
      ]
     }
    }

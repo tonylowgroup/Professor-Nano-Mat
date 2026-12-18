@@ -92,7 +92,8 @@
       return { results: [], note: `${id} is not in this prototype. Open it on the Materials Project to see what it is.`, mp: id };
     }
     // 2. a curated material by name (e.g. "graphene", "silicon")
-    const named = DATA.materials.filter((m) => m.name.toLowerCase().includes(ql) || m.id === ql);
+    const named = DATA.materials.filter((m) => m.name.toLowerCase().replace(/\s+/g, "").includes(ql) || m.id === ql
+      || (m.aliases || []).some((a) => a.replace(/\s+/g, "") === ql));
     // 3. a formula: show every polymorph we know, curated first
     const formula = Object.keys(DATA.polymorphs).find((f) => f.toLowerCase() === ql);
     if (formula) {
@@ -101,7 +102,7 @@
       return { results: [...cur, ...other], formula };
     }
     if (named.length) return { results: named.map((m) => ({ id: m.id, name: m.name, formula: m.formula, curated: true, m })) };
-    return { results: [], note: `Nothing called “${q}” in this prototype yet. It knows Si, GaAs and graphene (C).` };
+    return { results: [], note: `Nothing called “${q}” in this prototype yet. It knows Si, GaAs, graphene (C) and the square-lattice model.` };
   }
 
   function viewSearch(q) {
@@ -120,6 +121,7 @@
           <button class="chip" data-q="GaAs">GaAs</button>
           <button class="chip" data-q="C">C</button>
           <button class="chip" data-q="graphene">graphene</button>
+          <button class="chip" data-q="square">square lattice</button>
         </div>
       </section>
       <section class="results" id="results" aria-live="polite"></section>`;
@@ -132,7 +134,7 @@
       let html = "";
       if (res.formula) html += `<p class="mute small">${res.results.length} crystal${res.results.length > 1 ? "s" : ""} with formula <b>${esc(res.formula)}</b>. Pick one.</p>`;
       html += res.results.map((r) => r.curated
-        ? `<a class="result" href="#/${r.id}"><span><b>${esc(r.name)}</b><br><span class="id">${r.id.startsWith("mp-") ? r.id : "no mp-ID · parent " + esc(r.m.parent || "")}</span> · <span class="mute small">${r.m.sg_html} (No. ${r.m.sg})</span></span><span class="tag ok">open</span></a>`
+        ? `<a class="result" href="#/${r.id}"><span><b>${esc(r.name)}</b><br><span class="id">${r.id.startsWith("mp-") ? r.id : r.m.parent ? "no mp-ID · parent " + esc(r.m.parent) : "model · no mp-ID"}</span> · <span class="mute small">${r.m.sg_html} (No. ${r.m.sg})</span></span><span class="tag ok">open</span></a>`
         : `<a class="result off" href="${mpUrl(r.id)}" target="_blank" rel="noopener"><span><b>${esc(r.name)}</b><br><span class="id">${r.id}</span></span><span class="tag warn">not curated yet · view on MP ↗</span></a>`).join("");
       if (res.note) html += `<p class="msg">${esc(res.note)}${res.mp ? ` <a href="${mpUrl(res.mp)}" target="_blank" rel="noopener">Open ${esc(res.mp)} on the Materials Project ↗</a>` : ""}</p>`;
       box.innerHTML = html;
@@ -149,7 +151,8 @@
     const sites = m.sites.map((s) => `${s.el} at ${s.wyckoff}, site symmetry ${s.site_sym}`).join("<br>");
     const idLine = m.id.startsWith("mp-")
       ? `<a href="${mpUrl(m.id)}" target="_blank" rel="noopener">${m.id} ↗</a>`
-      : `no mp-ID (2D) · parent crystal <a href="${mpUrl(m.parent)}" target="_blank" rel="noopener">${m.parent} ↗</a>`;
+      : m.parent ? `no mp-ID (2D) · parent crystal <a href="${mpUrl(m.parent)}" target="_blank" rel="noopener">${m.parent} ↗</a>`
+      : `model (no mp-ID)`;
     return `
       <div class="panel card">
         <h3>2 · The crystal</h3>
@@ -166,7 +169,7 @@
         <p class="note">${m.origin}</p>
         ${m.mp_note ? `<p class="note">${m.mp_note}</p>` : ""}
         <div class="links">
-          ${m.id.startsWith("mp-") ? `<a class="btn ghost" href="${mpUrl(m.id)}" target="_blank" rel="noopener">Materials Project ↗</a>` : `<a class="btn ghost" href="${mpUrl(m.parent)}" target="_blank" rel="noopener">Graphite on MP ↗</a>`}
+          ${m.id.startsWith("mp-") ? `<a class="btn ghost" href="${mpUrl(m.id)}" target="_blank" rel="noopener">Materials Project ↗</a>` : m.parent ? `<a class="btn ghost" href="${mpUrl(m.parent)}" target="_blank" rel="noopener">Graphite on MP ↗</a>` : ""}
           <a class="btn ghost" href="${bilbaoGenpos(m.sg)}" target="_blank" rel="noopener">Bilbao: symmetry operations ↗</a>
           <a class="btn ghost" href="${BILBAO_REPRES}" target="_blank" rel="noopener">Bilbao: REPRES ↗</a>
         </div>
@@ -190,7 +193,7 @@
             ${pts.map(([k, p]) => `<a class="pointbtn" href="#/${m.id}/${k}">${pointName(k)}</a>`).join("")}
             ${m.inactive.map((p) => `<span class="pointbtn off" title="${p.name}: table coming later">${p.name}</span>`).join("")}
           </div>
-          <p class="mute small" style="margin-top:10px">Points with the same letter are related by a symmetry of the crystal, so they carry the same labels. Grey points are coming later.</p>
+          <p class="mute small" style="margin-top:10px">Points with the same letter are related by a symmetry of the crystal, so they carry the same labels.${m.inactive.length ? " Grey points are coming later." : ""}</p>
         </div>
       </div>`;
     drawZone(document.getElementById("bz"), m);
@@ -241,6 +244,7 @@
 
   function drawZone(host, m) {
     if (m.bz === "hex") return drawHex(host, m);
+    if (m.bz === "square") return drawSquare(host, m);
     const G = fccGeometry();
     const W = 620, H = 540, S = 150, cx = W / 2, cy = H / 2 + 6;
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": `Brillouin zone of ${m.formula}` }, host);
@@ -357,6 +361,35 @@
       }
       const title = el("title", {}, g);
       title.textContent = p.name === "K′" ? "K′ = −K: related to K by the twofold rotation, so it has the same labels" : `${p.name}: open its character table`;
+      if (!p.twin) { g.setAttribute("tabindex", "0"); g.setAttribute("role", "link"); g.setAttribute("aria-label", `${p.name} point`); }
+      g.addEventListener("click", () => { location.hash = `#/${m.id}/${p.key}`; });
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); location.hash = `#/${m.id}/${p.key}`; } });
+    }
+  }
+
+  function drawSquare(host, m) {
+    const W = 620, H = 520, S = 400, cx = W / 2, cy = H / 2;
+    const P = (c) => [cx + S * c[0], cy - S * c[1]];
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "flat", role: "group", "aria-label": "Brillouin zone of the square lattice" }, host);
+    const h = 0.5;
+    el("polygon", { points: [[h, h], [-h, h], [-h, -h], [h, -h]].map((c) => P(c).join(",")).join(" "), class: "edge" }, svg);
+    [["k_x", [0.6, 0]], ["k_y", [0, 0.6]]].forEach(([lab, v]) => {
+      const p = P(v), q = P(v.map((c) => c * 0.88));
+      el("line", { x1: q[0], y1: q[1], x2: p[0], y2: p[1], class: "axis" }, svg);
+      const t = el("text", { x: p[0] + 4, y: p[1] - 4, class: "axis-label" }, svg);
+      t.innerHTML = `${lab[0]}<tspan baseline-shift="sub" font-size="10">${lab[2]}</tspan>`;
+    });
+    el("polyline", { points: [[0, 0], [0, h], [h, h], [0, 0]].map((c) => P(c).join(",")).join(" "), class: "path", fill: "none" }, svg);
+    const pts = [{ key: "GM", name: "Γ", c: [0, 0], twin: false }];
+    [[0, h], [h, 0], [0, -h], [-h, 0]].forEach((c, i) => pts.push({ key: "X", name: "X", c, twin: i !== 0 }));
+    [[h, h], [-h, h], [-h, -h], [h, -h]].forEach((c, i) => pts.push({ key: "M", name: "M", c, twin: i !== 0 }));
+    for (const p of pts) {
+      const [x, y] = P(p.c);
+      const g = el("g", { class: `kpt${p.twin ? " twin" : ""}`, transform: `translate(${x},${y})` }, svg);
+      el("circle", { class: "hit", r: 15 }, g);
+      el("circle", { class: "dot", r: p.twin ? 5.5 : 7.5 }, g);
+      if (!p.twin) { const t = el("text", { x: 11, y: -10 }, g); t.textContent = p.name; }
+      const title = el("title", {}, g); title.textContent = `${p.name}: open its character table`;
       if (!p.twin) { g.setAttribute("tabindex", "0"); g.setAttribute("role", "link"); g.setAttribute("aria-label", `${p.name} point`); }
       g.addEventListener("click", () => { location.hash = `#/${m.id}/${p.key}`; });
       g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); location.hash = `#/${m.id}/${p.key}`; } });

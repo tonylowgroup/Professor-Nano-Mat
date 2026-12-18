@@ -259,6 +259,24 @@ MATERIALS = [
     },
 ]
 
+MATERIALS.append({
+    "id": "square", "formula": "Square lattice", "name": "Course model: one atom per cell, flat square layer",
+    "aliases": ["square", "square lattice", "p4m", "p4/mmm"],
+    "sg": 123, "sg_symbol": "P4/mmm", "sg_html": "P4/mmm", "pointgroup": "D<sub>4h</sub> (4/mmm)",
+    "symmorphic": True, "lattice": "square (2D)", "bz": "square", "bns": "123.340",
+    "origin": "Layer group p4/mmm (No. 61); for k in the plane its labels are those of space group P4/mmm (No. 123), which are shown here. One atom at 1a (0, 0, 0). Seen from above, with the z → −z operations dropped, its symmetry is the C<sub>4v</sub> (p4m) of the course's plaquette.",
+    "sites": [{"el": "atom", "wyckoff": "1a", "site_sym": "D<sub>4h</sub> (4/mmm)"}],
+    "orbitals": [("atom", "1a", "A1g", "s"), ("atom", "1a", "Eu", "p<sub>x</sub>, p<sub>y</sub>"), ("atom", "1a", "A2u", "p<sub>z</sub>"),
+                 ("atom", "1a", "A1g", "d<sub>z²</sub>"), ("atom", "1a", "B1g", "d<sub>x²−y²</sub>"), ("atom", "1a", "B2g", "d<sub>xy</sub>"),
+                 ("atom", "1a", "Eg", "d<sub>xz</sub>, d<sub>yz</sub>")],
+    "points": ["GM", "X", "M"], "inactive": [],
+    "summary": "The course's square-lattice model. Symmorphic, so every table is a point-group table: D<sub>4h</sub> at Γ and M, D<sub>2h</sub> at X.",
+    "mp_note": "A model, not a material, so it has no Materials Project ID.",
+})
+for m in MATERIALS:
+    m.setdefault("aliases", [])
+MATERIALS[2]["aliases"] = ["honeycomb", "graphene"]
+
 # Formula search: other polymorphs we list but have not curated yet.
 POLYMORPHS = {
     "Si": [],
@@ -269,6 +287,7 @@ POLYMORPHS = {
 POINT_COORDS = {  # conventional reciprocal coordinates, for drawing only
     "fcc": {"GM": [0, 0, 0], "X": [0, 1, 0], "L": [.5, .5, .5], "W": [.5, 1, 0], "K": [.75, .75, 0], "U": [.25, 1, .25]},
     "hex": {"GM": [0, 0, 0], "K": [1 / 3, 1 / 3, 0], "M": [.5, 0, 0]},
+    "square": {"GM": [0, 0, 0], "X": [0, .5, 0], "M": [.5, .5, 0]},
 }
 DISPLAY = {"GM": "Γ"}
 
@@ -295,6 +314,13 @@ FRAME = {(191, "M"): _frame_M()}
 FRAME_NOTE = {(191, "M"): "For basis functions and Mulliken names at M: x along Γ→M, y in the plane perpendicular to it, z normal to the layer."}
 
 POINT_NOTES = {
+    (123, "GM"): ["Little co-group D<sub>4h</sub>: the plain point-group table of a flat square. Drop the operations that flip z and what is left is the C<sub>4v</sub> table of episodes 1–3.",
+                  "Same B₁/B₂ convention as the course: B₁ is +1 on the twofold axes and mirrors along x and y, so d<sub>x²−y²</sub> is B<sub>1g</sub> and d<sub>xy</sub> is B<sub>2g</sub>.",
+                  "Watch the numbering: Bilbao follows Koster's D<sub>4h</sub> order, so Γ₂ is B₁, Γ₃ is A₂ and Γ₄ is B₂, not the Mulliken order."],
+    (123, "X"): ["Little co-group D<sub>2h</sub>, with k along y. All irreps are one-dimensional, so nothing forces bands to meet at X.",
+                 "Mulliken B₁, B₂, B₃ are symmetric under the twofold rotation about z, y and x."],
+    (123, "M"): ["Little co-group D<sub>4h</sub> again, the same table as at Γ. With the atom at the origin every orbital keeps the same number at M as at Γ.",
+                 "Move the s orbital to the centre of the square (Wyckoff 1c) and it appears as M₄⁺ here and X₄⁻ at X, instead of M₁⁺ and X₁⁺: where the orbital sits changes the labels (Bilbao BANDREP)."],
     (227, "GM"): ["At Γ every translation phase is 1, so the table is the plain O<sub>h</sub> point-group table, even though diamond is nonsymmorphic.",
                   "BSW names as in Bouckaert, Smoluchowski and Wigner (1936). Bilbao's numbers follow Koster's point-group tables, with + and − for parity."],
     (227, "X"): ["<b>Nonsymmorphic point.</b> The little co-group is D<sub>4h</sub>, but its 16 operations include glides and screws with a ¼-cell translation. The only allowed irreps are four twofold ones, so every band at X is (at least) doubly degenerate: band sticking.",
@@ -400,7 +426,7 @@ def build():
         "tables": "Bilbao Crystallographic Server (REPRES), via the irreptables package of IrRep (GPLv3)",
         "built_with": "tools/build_data.py"}}
     for m in MATERIALS:
-        M = CUBIC if m["bz"] == "fcc" else HEX
+        M = HEX if m["bz"] == "hex" else CUBIC
         syms, kpts = parse_table(m["sg"])
         ebrs = parse_ebrs(m["bns"])
         mat = {k: v for k, v in m.items() if k not in ("orbitals",)}

@@ -5,7 +5,8 @@ flowchart TD
     A([Visitor opens the page]) --> B[Step 1: type a formula or a Materials Project ID]
     B --> C{What did they type?}
     C -- "mp-ID we curate (mp-149, mp-2534)" --> E
-    C -- "formula (Si, GaAs, C)" --> D[List every crystal with that formula, with its mp-ID]
+    C -- "formula (Si, GaAs, C)" --> D
+    C -- "name (graphene, honeycomb, square)" --> E[List every crystal with that formula, with its mp-ID]
     C -- "mp-ID or formula we don't curate" --> X[Say so, and link to it on the Materials Project]
     D -- "pick a curated crystal" --> E
     D -- "pick an uncurated one" --> X
