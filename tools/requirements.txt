@@ -1,0 +1,5 @@
+# Only needed to rebuild data/ and run the checks; the site itself is static.
+numpy
+sympy
+irreptables==3.1.0
+spgrep==0.9.0

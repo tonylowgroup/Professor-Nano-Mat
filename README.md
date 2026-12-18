@@ -5,7 +5,8 @@ Type a formula or a Materials Project ID, pick the crystal, click a high-symmetr
 Brillouin zone, and read the band labels there in three notations side by side:
 **BSW** (Bouckaert, Smoluchowski & Wigner 1936), **Mulliken**, and **Bilbao / Koster**.
 
-Prototype scope: silicon (mp-149: Γ, X, L), GaAs (mp-2534: Γ, X, L) and graphene (Γ, K, M).
+Prototype scope: silicon (mp-149: Γ, X, L), GaAs (mp-2534: Γ, X, L), graphene / honeycomb (Γ, K, M)
+and the course's square-lattice model (P4/mmm with one atom per cell: Γ, X, M).
 The flow is drawn in [docs/user_flow.md](docs/user_flow.md).
 
 ## Run it
@@ -53,6 +54,7 @@ run the checks. The page needs no change.
 ## Known limits
 
 * No live Materials Project lookup (its API needs a key); the material list is curated.
+* The square lattice is a model, so it has no mp-ID; search "square".
 * Graphene has no verified single-layer mp-ID, so it is listed under formula C, with graphite
   (mp-48) as its parent crystal.
 * Herring's (1942) X₁–X₄ names for diamond are not matched to Bilbao's yet.
