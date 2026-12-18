@@ -421,6 +421,14 @@ def mulliken(classes, irreps, Rcs_frame):
     return names
 
 
+_NOBSW_HEX = "BSW (1936) treated cubic lattices only (simple cubic, bcc, fcc), so there are no BSW names on a hexagonal zone. Graphene papers mostly use the Koster-style (Bilbao) names."
+_NOBSW_SQ = "BSW (1936) treated cubic lattices only (simple cubic, bcc, fcc), so there are no BSW names on the square lattice."
+for _k in [(191, "K"), (191, "M")]:
+    POINT_NOTES[_k].append(_NOBSW_HEX)
+for _k in [(123, "GM"), (123, "X"), (123, "M")]:
+    POINT_NOTES[_k].append(_NOBSW_SQ)
+
+
 def build():
     data = {"materials": [], "polymorphs": POLYMORPHS, "source": {
         "tables": "Bilbao Crystallographic Server (REPRES), via the irreptables package of IrRep (GPLv3)",

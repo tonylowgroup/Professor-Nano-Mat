@@ -2607,7 +2607,8 @@
      ],
      "notes": [
       "Little co-group D<sub>3h</sub>. The p<sub>z</sub> orbitals on the two C atoms give K6, a twofold irrep: the π and π* bands must meet here. That is the Dirac point.",
-      "Mulliken subscripts depend on axis choice; they follow the basis functions shown."
+      "Mulliken subscripts depend on axis choice; they follow the basis functions shown.",
+      "BSW (1936) treated cubic lattices only (simple cubic, bcc, fcc), so there are no BSW names on a hexagonal zone. Graphene papers mostly use the Koster-style (Bilbao) names."
      ]
     },
     "M": {
@@ -2968,6 +2969,7 @@
      "notes": [
       "Little co-group D<sub>2h</sub>. All irreps are one-dimensional, so nothing forces bands to meet at M.",
       "B₁/B₂/B₃ subscripts depend on which axis is called x, y, z; here they follow the basis functions shown.",
+      "BSW (1936) treated cubic lattices only (simple cubic, bcc, fcc), so there are no BSW names on a hexagonal zone. Graphene papers mostly use the Koster-style (Bilbao) names.",
       "For basis functions and Mulliken names at M: x along Γ→M, y in the plane perpendicular to it, z normal to the layer."
      ]
     }
@@ -3466,7 +3468,8 @@
      "notes": [
       "Little co-group D<sub>4h</sub>: the plain point-group table of a flat square. Drop the operations that flip z and what is left is the C<sub>4v</sub> table of episodes 1–3.",
       "Same B₁/B₂ convention as the course: B₁ is +1 on the twofold axes and mirrors along x and y, so d<sub>x²−y²</sub> is B<sub>1g</sub> and d<sub>xy</sub> is B<sub>2g</sub>.",
-      "Watch the numbering: Bilbao follows Koster's D<sub>4h</sub> order, so Γ₂ is B₁, Γ₃ is A₂ and Γ₄ is B₂, not the Mulliken order."
+      "Watch the numbering: Bilbao follows Koster's D<sub>4h</sub> order, so Γ₂ is B₁, Γ₃ is A₂ and Γ₄ is B₂, not the Mulliken order.",
+      "BSW (1936) treated cubic lattices only (simple cubic, bcc, fcc), so there are no BSW names on the square lattice."
      ]
     },
     "X": {
@@ -3828,7 +3831,8 @@
      ],
      "notes": [
       "Little co-group D<sub>2h</sub>, with k along y. All irreps are one-dimensional, so nothing forces bands to meet at X.",
-      "Mulliken B₁, B₂, B₃ are symmetric under the twofold rotation about z, y and x."
+      "Mulliken B₁, B₂, B₃ are symmetric under the twofold rotation about z, y and x.",
+      "BSW (1936) treated cubic lattices only (simple cubic, bcc, fcc), so there are no BSW names on the square lattice."
      ]
     },
     "M": {
@@ -4288,7 +4292,8 @@
      ],
      "notes": [
       "Little co-group D<sub>4h</sub> again, the same table as at Γ. With the atom at the origin every orbital keeps the same number at M as at Γ.",
-      "Move the s orbital to the centre of the square (Wyckoff 1c) and it appears as M₄⁺ here and X₄⁻ at X, instead of M₁⁺ and X₁⁺: where the orbital sits changes the labels (Bilbao BANDREP)."
+      "Move the s orbital to the centre of the square (Wyckoff 1c) and it appears as M₄⁺ here and X₄⁻ at X, instead of M₁⁺ and X₁⁺: where the orbital sits changes the labels (Bilbao BANDREP).",
+      "BSW (1936) treated cubic lattices only (simple cubic, bcc, fcc), so there are no BSW names on the square lattice."
      ]
     }
    }
