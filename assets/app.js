@@ -63,7 +63,9 @@
   function route() {
     const parts = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/").filter(Boolean);
     const [id, pt] = parts;
-    if (!id) return viewSearch(new URLSearchParams(location.search).get("q") || "");
+    if (!id) return viewHome();
+    if (id === "labels") return viewSearch("");
+    if (id === "bands") return viewBands(pt);
     if (id.startsWith("search=")) return viewSearch(id.slice(7));
     const m = byId[id];
     if (!m) return viewSearch(id);
@@ -72,8 +74,97 @@
   }
   window.addEventListener("hashchange", () => { route(); app.focus({ preventScroll: true }); window.scrollTo(0, 0); });
 
+  const HOME = { html: "Tools", href: "#/" };
   function setCrumbs(items) {
     crumbs.innerHTML = items.map((it, i) => (i === items.length - 1 ? `<span class="here">${it.html}</span>` : `<a href="${it.href}">${it.html}</a>`)).join('<span class="sep">›</span>');
+  }
+
+  // ------------------------------------------------------------ home: the tools
+  const ICON_LABELS = `<svg viewBox="0 0 120 80" aria-hidden="true"><polygon points="60,6 104,30 104,62 60,76 16,62 16,30" class="ic-line"/><circle cx="60" cy="42" r="5" class="ic-dot"/><circle cx="104" cy="30" r="5" class="ic-dot"/><text x="66" y="40" class="ic-t">Γ</text><text x="92" y="22" class="ic-t">X</text></svg>`;
+  const ICON_BANDS = `<svg viewBox="0 0 120 80" aria-hidden="true"><path d="M10 70 V8 M10 70 H112" class="ic-axis"/><path d="M12 22 Q40 52 60 40 T110 18" class="ic-band a"/><path d="M12 60 Q40 30 60 46 T110 62" class="ic-band b"/><path d="M12 50 Q50 58 110 48" class="ic-band c"/></svg>`;
+  function viewHome() {
+    setCrumbs([HOME]);
+    document.title = "Professor Nano · Tools for Symmetry Made Visible";
+    app.innerHTML = `
+      <section class="hero">
+        <h1>See what symmetry does to <span class="term">real</span> bands.</h1>
+        <p class="mute">Companion tools for the course <i>Symmetry Made Visible: From Orbitals to Electronic Bands</i>. Pick a tool.</p>
+      </section>
+      <section class="tools">
+        <a class="tool" href="#/labels">
+          <div class="tool-pic">${ICON_LABELS}</div>
+          <div class="tool-body">
+            <span class="tag ok">ready</span>
+            <h2>Band Label Explorer</h2>
+            <p>Find a material by formula or Materials Project ID, click a point in its Brillouin zone, and read the band labels there: BSW, Mulliken and Bilbao side by side, with characters, basis functions and the orbitals each label comes from.</p>
+            <span class="go">Open →</span>
+          </div>
+        </a>
+        <a class="tool" href="#/bands">
+          <div class="tool-pic">${ICON_BANDS}</div>
+          <div class="tool-body">
+            <span class="tag warn">in construction</span>
+            <h2>Band structure and orbital projections</h2>
+            <p>Pick a material and see its DFT band structure, with each band coloured by the atomic orbitals it is made of, and the symmetry labels at the high-symmetry points.</p>
+            <span class="go">Preview →</span>
+          </div>
+        </a>
+      </section>`;
+  }
+
+  // ------------------------------------------------------------ tool 2: band structure (in construction)
+  const CONSTRUCTION = `
+    <svg class="cartoon" viewBox="0 0 640 360" role="img" aria-label="Cartoon: a band structure plot half drawn, with a traffic cone and a striped barrier reading In construction">
+      <defs><pattern id="stripes" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="28" fill="#ffb07a"/><rect x="14" width="14" height="28" fill="#17191d"/></pattern></defs>
+      <path d="M70 300 V40 M70 300 H590" class="cx-axis"/>
+      ${[0, 1, 2, 3].map((i) => `<line x1="${170 + i * 130}" y1="40" x2="${170 + i * 130}" y2="300" class="cx-grid"/>`).join("")}
+      <text x="62" y="322" class="cx-k">Γ</text><text x="162" y="322" class="cx-k">X</text><text x="292" y="322" class="cx-k">W</text><text x="422" y="322" class="cx-k">L</text><text x="552" y="322" class="cx-k">Γ</text>
+      <text x="40" y="44" class="cx-k" transform="rotate(-90 40 44)" text-anchor="end">E</text>
+      <path d="M70 80 C110 82 140 120 170 140 S230 150 250 152" class="cx-band b1"/>
+      <path d="M70 80 C110 90 140 170 170 190 S230 196 250 200" class="cx-band b2"/>
+      <path d="M70 250 C110 248 140 220 170 214 S230 206 250 204" class="cx-band b3"/>
+      <path d="M250 152 C300 150 360 120 430 110 S540 90 590 80" class="cx-band b1 todo"/>
+      <path d="M250 200 C300 205 360 230 430 236 S540 248 590 250" class="cx-band b3 todo"/>
+      <g transform="translate(250 152)"><circle r="7" class="cx-pen"/></g>
+      <g transform="translate(330 214)">
+        <rect x="0" y="0" width="230" height="40" rx="6" fill="url(#stripes)" stroke="#17191d" stroke-width="3"/>
+        <rect x="-6" y="40" width="10" height="46" fill="#a3abb8"/><rect x="216" y="40" width="10" height="46" fill="#a3abb8"/>
+        <rect x="22" y="8" width="186" height="24" rx="4" fill="#17191d"/>
+        <text x="115" y="26" class="cx-sign" text-anchor="middle">IN CONSTRUCTION</text>
+      </g>
+      <g transform="translate(250 230)">
+        <polygon points="0,70 22,0 34,0 56,70" fill="#ff7f6b"/>
+        <polygon points="9,42 47,42 43,30 13,30" fill="#eef1f5"/>
+        <rect x="-8" y="68" width="72" height="9" rx="3" fill="#ff7f6b"/>
+      </g>
+    </svg>`;
+  function viewBands(id) {
+    const m = id && byId[id];
+    setCrumbs([HOME, { html: "Band structure and orbital projections", href: "#/bands" }, ...(m ? [{ html: m.id === "graphene" ? "Graphene" : esc(m.formula), href: `#/bands/${m.id}` }] : [])]);
+    document.title = "Band structure and orbital projections · Professor Nano";
+    app.innerHTML = `
+      <section class="hero">
+        <h1>Band structure and orbital projections</h1>
+        <p class="mute">Pick a material. Its band structure, computed with density functional theory, will be drawn along the high-symmetry path, each band coloured by the s, p and d orbitals it is made of, with the symmetry labels from the Band Label Explorer at Γ, X, L and the other points.</p>
+        <div class="chips" style="margin-top:14px"><span class="mute small">Material</span>
+          ${DATA.materials.map((x) => `<a class="chip${m && x.id === m.id ? " on" : ""}" href="#/bands/${x.id}">${x.id.startsWith("mp-") ? `${esc(x.formula)} · ${x.id}` : x.id === "graphene" ? "Graphene" : esc(x.formula)}</a>`).join("")}
+        </div>
+      </section>
+      <section class="panel build">
+        ${CONSTRUCTION}
+        <div>
+          <h2>${m ? `${esc(m.formula)}: not computed yet` : "In construction"}</h2>
+          <p class="mute">The DFT calculations for this tool are being run. ${m ? `Until they are, you can read ${esc(m.formula)}'s labels point by point.` : "Pick a material above to see what is planned for it."}</p>
+          ${m ? `<p><a class="btn ghost" href="#/${m.id}">Open ${esc(m.formula)} in the Band Label Explorer →</a></p>` : ""}
+          <h3 style="margin-top:16px">Planned</h3>
+          <ul class="mute plan">
+            <li>Bands along the standard path through the Brillouin zone</li>
+            <li>Orbital projections ("fat bands"): s, p, d weight on each atom</li>
+            <li>Each band at a high-symmetry point tagged with its BSW, Mulliken and Bilbao label</li>
+            <li>Spin–orbit coupling on and off</li>
+          </ul>
+        </div>
+      </section>`;
   }
 
   // ------------------------------------------------------------ step 1: search
@@ -106,7 +197,7 @@
   }
 
   function viewSearch(q) {
-    setCrumbs([{ html: "1 · Find a material", href: "#/" }]);
+    setCrumbs([HOME, { html: "Band Label Explorer", href: "#/labels" }]);
     document.title = "Band Label Explorer · Professor Nano";
     app.innerHTML = `
       <section class="hero">
@@ -177,7 +268,7 @@
   }
 
   function viewMaterial(m) {
-    setCrumbs([{ html: "1 · Find", href: "#/" }, { html: `2 · ${esc(m.formula)} · ${esc(m.id)}`, href: `#/${m.id}` }]);
+    setCrumbs([HOME, { html: "Band Label Explorer", href: "#/labels" }, { html: `2 · ${esc(m.formula)} · ${esc(m.id)}`, href: `#/${m.id}` }]);
     document.title = `${m.formula} · Band Label Explorer`;
     const pts = Object.entries(m.kpoints);
     app.innerHTML = `
@@ -399,7 +490,7 @@
   // ------------------------------------------------------------ step 3: character table
   function viewPoint(m, key) {
     const kp = m.kpoints[key];
-    setCrumbs([{ html: "1 · Find", href: "#/" }, { html: `2 · ${esc(m.formula)} · ${esc(m.id)}`, href: `#/${m.id}` }, { html: `3 · ${kp.name}`, href: `#/${m.id}/${key}` }]);
+    setCrumbs([HOME, { html: "Band Label Explorer", href: "#/labels" }, { html: `2 · ${esc(m.formula)} · ${esc(m.id)}`, href: `#/${m.id}` }, { html: `3 · ${kp.name}`, href: `#/${m.id}/${key}` }]);
     document.title = `${m.formula} at ${kp.name} · Band Label Explorer`;
     const hasBsw = kp.irreps.some((r) => r.bsw);
     const hasMul = kp.irreps.some((r) => r.mulliken);

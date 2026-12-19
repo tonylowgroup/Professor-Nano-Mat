@@ -1,4 +1,9 @@
-# Professor Nano · Band Label Explorer
+# Professor Nano · Tools for Symmetry Made Visible
+
+The front page lists the tools: the **Band Label Explorer** (below) and **Band structure and
+orbital projections** (DFT bands with orbital character; in construction, shows a placeholder).
+
+## Band Label Explorer
 
 A static web page for the YouTube course *Symmetry Made Visible: From Orbitals to Electronic Bands*.
 Type a formula or a Materials Project ID, pick the crystal, click a high-symmetry point in its
