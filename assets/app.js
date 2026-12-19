@@ -89,8 +89,8 @@
     document.title = "Professor Nano · Tools for Symmetry Made Visible";
     app.innerHTML = `
       <section class="hero">
-        <h1>See what symmetry does to <span class="term">real</span> bands.</h1>
-        <p class="mute">Companion tools for the course <i>Symmetry Made Visible: From Orbitals to Electronic Bands</i>. Pick a tool.</p>
+        <h1>From symmetry to electronic bands, to <span class="term">responses</span></h1>
+        <p class="mute">Pick a crystal and follow one thread all the way through: the symmetry of its atoms, the labels that symmetry stamps on every band, and the responses it allows or forbids. Interactive companions to the YouTube course <i>Symmetry Made Visible</i>.</p>
       </section>
       <section class="tools">
         <a class="tool" href="#/labels">
