@@ -66,6 +66,7 @@
     if (!id) return viewHome();
     if (id === "labels") return viewSearch("");
     if (id === "bands") return viewBands(pt);
+    if (id === "responses") return viewResponses(pt);
     if (id.startsWith("search=")) return viewSearch(id.slice(7));
     const m = byId[id];
     if (!m) return viewSearch(id);
@@ -81,6 +82,7 @@
 
   // ------------------------------------------------------------ home: the tools
   const ICON_LABELS = `<svg viewBox="0 0 120 80" aria-hidden="true"><polygon points="60,6 104,30 104,62 60,76 16,62 16,30" class="ic-line"/><circle cx="60" cy="42" r="5" class="ic-dot"/><circle cx="104" cy="30" r="5" class="ic-dot"/><text x="66" y="40" class="ic-t">Γ</text><text x="92" y="22" class="ic-t">X</text></svg>`;
+  const ICON_RESP = `<svg viewBox="0 0 120 80" aria-hidden="true"><g class="ic-grid">${[0, 1, 2].map((r) => [0, 1, 2].map((c) => `<rect x="${30 + c * 22}" y="${8 + r * 22}" width="18" height="18" rx="3" class="${r === c ? "on" : (r + c) % 2 ? "off" : "tw"}"/>`).join("")).join("")}</g></svg>`;
   const ICON_BANDS = `<svg viewBox="0 0 120 80" aria-hidden="true"><path d="M10 70 V8 M10 70 H112" class="ic-axis"/><path d="M12 22 Q40 52 60 40 T110 18" class="ic-band a"/><path d="M12 60 Q40 30 60 46 T110 62" class="ic-band b"/><path d="M12 50 Q50 58 110 48" class="ic-band c"/></svg>`;
   function viewHome() {
     setCrumbs([HOME]);
@@ -106,6 +108,15 @@
             <span class="tag warn">in construction</span>
             <h2>Band structure and orbital projections</h2>
             <p>Pick a material and see its DFT band structure, with each band coloured by the atomic orbitals it is made of, and the symmetry labels at the high-symmetry points.</p>
+            <span class="go">Preview →</span>
+          </div>
+        </a>
+        <a class="tool" href="#/responses">
+          <div class="tool-pic">${ICON_RESP}</div>
+          <div class="tool-body">
+            <span class="tag warn">in construction</span>
+            <h2>Shape of responses</h2>
+            <p>Pick a material and see which entries of its response tensors symmetry allows: conductivity, the Hall effect, piezoelectricity, second-harmonic generation. Zeros and equal entries come straight from the point group.</p>
             <span class="go">Preview →</span>
           </div>
         </a>
@@ -138,6 +149,46 @@
         <rect x="-8" y="68" width="72" height="9" rx="3" fill="#ff7f6b"/>
       </g>
     </svg>`;
+  function viewResponses(id) {
+    const m = id && byId[id];
+    setCrumbs([HOME, { html: "Shape of responses", href: "#/responses" }, ...(m ? [{ html: m.id === "graphene" ? "Graphene" : esc(m.formula), href: `#/responses/${m.id}` }] : [])]);
+    document.title = "Shape of responses · Professor Nano";
+    const cells = [0, 1, 2].map((r) => [0, 1, 2].map((c) => `<rect x="${70 + c * 70}" y="${50 + r * 70}" width="58" height="58" rx="8" class="${r === c ? "cx-on" : "cx-q"}"/><text x="${99 + c * 70}" y="${88 + r * 70}" text-anchor="middle" class="cx-cell">${r === c ? "σ" : "?"}</text>`).join("")).join("");
+    app.innerHTML = `
+      <section class="hero">
+        <h1>Shape of responses</h1>
+        <p class="mute">Neumann's principle: a crystal's response tensors must be unchanged by every symmetry of its point group. Pick a material to see which entries survive, which vanish and which are forced equal, for conductivity, the Hall effect, piezoelectricity and second-harmonic generation.</p>
+        <div class="chips" style="margin-top:14px"><span class="mute small">Material</span>
+          ${DATA.materials.map((x) => `<a class="chip${m && x.id === m.id ? " on" : ""}" href="#/responses/${x.id}">${x.id.startsWith("mp-") ? `${esc(x.formula)} · ${x.id}` : x.id === "graphene" ? "Graphene" : esc(x.formula)}</a>`).join("")}
+        </div>
+      </section>
+      <section class="panel build">
+        <svg class="cartoon" viewBox="0 0 640 360" role="img" aria-label="Cartoon: a 3 by 3 tensor with only the diagonal filled in, and an In construction barrier">
+          <defs><pattern id="stripes2" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="28" fill="#ffb07a"/><rect x="14" width="14" height="28" fill="#17191d"/></pattern></defs>
+          <path d="M58 44 h-10 v214 h10 M292 44 h10 v214 h-10" class="cx-axis"/>
+          ${cells}
+          <g transform="translate(350 120)">
+            <rect x="0" y="0" width="240" height="40" rx="6" fill="url(#stripes2)" stroke="#17191d" stroke-width="3"/>
+            <rect x="-6" y="40" width="10" height="70" fill="#a3abb8"/><rect x="226" y="40" width="10" height="70" fill="#a3abb8"/>
+            <rect x="24" y="8" width="192" height="24" rx="4" fill="#17191d"/>
+            <text x="120" y="26" class="cx-sign" text-anchor="middle">IN CONSTRUCTION</text>
+          </g>
+          <g transform="translate(450 250)"><polygon points="0,70 22,0 34,0 56,70" fill="#ff7f6b"/><polygon points="9,42 47,42 43,30 13,30" fill="#eef1f5"/><rect x="-8" y="68" width="72" height="9" rx="3" fill="#ff7f6b"/></g>
+        </svg>
+        <div>
+          <h2>${m ? `${esc(m.formula)} (${m.pointgroup}): coming soon` : "In construction"}</h2>
+          <p class="mute">${m ? `The point group is known, so its tensor shapes can be worked out; this page is not built yet. Meanwhile, ${esc(m.formula)}'s symmetry is in the Band Label Explorer.` : "Pick a material above to see what is planned for it."}</p>
+          ${m ? `<p><a class="btn ghost" href="#/${m.id}">Open ${esc(m.formula)} in the Band Label Explorer →</a></p>` : ""}
+          <h3 style="margin-top:16px">Planned</h3>
+          <ul class="mute plan">
+            <li>Rank-2: conductivity and dielectric tensor, with the Hall part</li>
+            <li>Rank-3: piezoelectric and second-harmonic tensors (zero when there is inversion)</li>
+            <li>Each entry shown as allowed, zero, or tied to another, with the symmetry that forces it</li>
+          </ul>
+        </div>
+      </section>`;
+  }
+
   function viewBands(id) {
     const m = id && byId[id];
     setCrumbs([HOME, { html: "Band structure and orbital projections", href: "#/bands" }, ...(m ? [{ html: m.id === "graphene" ? "Graphene" : esc(m.formula), href: `#/bands/${m.id}` }] : [])]);

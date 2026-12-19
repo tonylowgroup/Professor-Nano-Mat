@@ -1,7 +1,8 @@
 # Professor Nano · Tools for Symmetry Made Visible
 
 The front page lists the tools: the **Band Label Explorer** (below) and **Band structure and
-orbital projections** (DFT bands with orbital character; in construction, shows a placeholder).
+orbital projections** (DFT bands with orbital character) and **Shape of responses** (symmetry-allowed
+entries of response tensors); the last two are in construction and show a placeholder.
 
 ## Band Label Explorer
 

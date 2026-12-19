@@ -196,3 +196,7 @@ a.chip { text-decoration: none; }
 .cx-pen { fill: var(--term); stroke: #17191d; stroke-width: 3; }
 .cx-sign { fill: #ffb07a; font-size: 16px; font-weight: 800; letter-spacing: 1.5px; }
 .plan { padding-left: 20px; margin: 6px 0 0; }
+.ic-grid rect.on { fill: var(--coral); } .ic-grid rect.off { fill: #343943; } .ic-grid rect.tw { fill: var(--teal); opacity: .6; }
+.cx-on { fill: rgba(255,127,107,.25); stroke: var(--coral); stroke-width: 2.5; }
+.cx-q { fill: #262a31; stroke: #4a505b; stroke-width: 2; stroke-dasharray: 5 5; }
+.cx-cell { fill: #eef1f5; font-size: 24px; font-weight: 700; }
