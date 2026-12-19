@@ -90,7 +90,7 @@
     app.innerHTML = `
       <section class="hero">
         <h1>From symmetry to electronic bands, to <span class="term">responses</span></h1>
-        <p class="mute">Pick a crystal and follow one thread all the way through: the symmetry of its atoms, the labels that symmetry stamps on every band, and the responses it allows or forbids. Interactive companions to the YouTube course <i>Symmetry Made Visible</i>.</p>
+        <p class="mute">Pick a crystal and follow one thread all the way through: the symmetry of its atoms, the labels that symmetry stamps on every band, and the responses it allows or forbids.</p>
       </section>
       <section class="tools">
         <a class="tool" href="#/labels">
